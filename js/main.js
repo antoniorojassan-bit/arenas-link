@@ -55,7 +55,7 @@
   /* ---------- Scroll suave del indicador ---------- */
   var hint = document.querySelector("[data-scroll-hint]");
   if (hint) hint.addEventListener("click", function (e) {
-    var target = document.getElementById("universo");
+    var target = document.getElementById("coleccion");
     if (!target) return;
     e.preventDefault();
     target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
@@ -78,11 +78,6 @@
     slides: cfg.slides,
     interval: cfg.slideInterval,
     fallback: cfg.fallbackImage,
-    reducedMotion: reduced,
-    prev: document.querySelector("[data-carousel-prev]"),
-    next: document.querySelector("[data-carousel-next]"),
-    controls: document.querySelector("[data-carousel-controls]"),
-    dots: document.querySelector("[data-carousel-dots]"),
-    toggle: document.querySelector("[data-carousel-toggle]")
+    reducedMotion: reduced
   });
 })();

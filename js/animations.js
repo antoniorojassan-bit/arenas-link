@@ -9,21 +9,46 @@
   var FADE_OUT = 900;   // coincide con la transición CSS de .phrase
   var GAP = 350;        // pausa entre una frase que sale y la siguiente
 
-  /* ---------- Frases animadas ---------- */
+  /* ---------- Frases animadas ----------
+     Modo vinculado: si cada foto declara su mensaje (message: n en config.js), el texto
+     cambia junto con su foto. Si no, las frases rotan solas en el orden indicado. */
   function PhraseCycler(nodes, config, reduced) {
     this.nodes = nodes;
     this.order = (config.phraseOrder && config.phraseOrder.length) ? config.phraseOrder : [0];
-    this.hold = config.phraseHold || { main: 6200, other: 4600 };
+    this.hold = typeof config.phraseHold === "number" ? config.phraseHold : 5200;
     this.pos = 0;
     this.timer = null;
-    if (reduced || nodes.length < 2) return;   // frase principal fija
+    this.current = 0;
+    var slides = config.slides || [];
+    this.linked = slides.length > 1 && slides.every(function (s) { return typeof s.message === "number"; });
+    if (reduced || nodes.length < 2) return;   // sin movimiento: queda la primera frase fija
+    if (this.linked) { this._bindLinked(); return; }
     this._bindVisibility();
     this._schedule();
   }
 
-  PhraseCycler.prototype._duration = function (idx) {
-    var base = idx === 0 ? this.hold.main : this.hold.other;
-    return base + (Math.random() * 600 - 300);   // variación leve para evitar sensación mecánica
+  PhraseCycler.prototype._swap = function (toIdx) {
+    var self = this;
+    if (toIdx === this.current) return;
+    clearTimeout(this.swapTimer);
+    this.nodes[this.current].classList.remove("is-active");
+    this.swapTimer = setTimeout(function () {
+      self.nodes[toIdx].classList.add("is-active");
+      self.current = toIdx;
+    }, 500);
+    this.current = toIdx;
+  };
+
+  PhraseCycler.prototype._bindLinked = function () {
+    var self = this;
+    document.addEventListener("arenas:slide", function (e) {
+      var idx = e.detail && e.detail.message;
+      if (typeof idx === "number" && self.nodes[idx]) self._swap(idx);
+    });
+  };
+
+  PhraseCycler.prototype._duration = function () {
+    return this.hold + (Math.random() * 600 - 300);   // variación leve para evitar sensación mecánica
   };
 
   PhraseCycler.prototype._schedule = function () {
@@ -38,7 +63,7 @@
         self.nodes[nextIdx].classList.add("is-active");
         self._schedule();
       }, FADE_OUT + GAP);
-    }, this._duration(idx));
+    }, this._duration());
   };
 
   PhraseCycler.prototype._bindVisibility = function () {
@@ -46,7 +71,6 @@
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) { clearTimeout(self.timer); }
       else {
-        // vuelve mostrando la frase vigente y reanuda el ciclo
         var idx = self.order[self.pos % self.order.length];
         self.nodes.forEach(function (n, i) { n.classList.toggle("is-active", i === idx); });
         self._schedule();

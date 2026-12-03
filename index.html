@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#universo">Saltar al contenido</a>
+  <a class="skip-link" href="#coleccion">Saltar al contenido</a>
 
   <!-- SECCIONES A y B: IDENTIDAD + HERO FOTOGRÁFICO + C: NAVEGACIÓN -->
   <div class="page">
@@ -53,38 +53,33 @@
       <p class="sr-only">Accesorios para tu vida al aire libre</p>
       <div class="phrases" aria-hidden="true">
         <p class="phrase is-active" data-phrase>
+          <span class="phrase__serif">Regalá esta Navidad<br>lo que necesita<br>para viajar</span>
+          <span class="phrase__script">esta temporada</span>
+        </p>
+        <p class="phrase" data-phrase>
           <span class="phrase__serif">Accesorios<br>para tu vida</span>
-          <span class="phrase__script">al Aire Libre</span>
+          <span class="phrase__script">al aire libre</span>
         </p>
         <p class="phrase" data-phrase>
-          <span class="phrase__serif">Preparados<br>para</span>
-          <span class="phrase__script">explorar</span>
+          <span class="phrase__serif">Preparados para<br>cada salida,</span>
+          <span class="phrase__script">todos los días</span>
         </p>
         <p class="phrase" data-phrase>
-          <span class="phrase__serif">Esenciales<br>para</span>
-          <span class="phrase__script">cada viaje</span>
+          <span class="phrase__serif">Todo lo que<br>necesitás para</span>
+          <span class="phrase__script">organizar tu viaje</span>
         </p>
         <p class="phrase" data-phrase>
-          <span class="phrase__serif">Descubrí</span>
-          <span class="phrase__script">nuevas experiencias</span>
+          <span class="phrase__serif">Equipate para<br>disfrutar cada día</span>
+          <span class="phrase__script">al aire libre</span>
         </p>
       </div>
     </div>
 
-    <button class="arrow arrow--prev" type="button" data-carousel-prev aria-label="Foto anterior" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
-    </button>
-    <button class="arrow arrow--next" type="button" data-carousel-next aria-label="Foto siguiente" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
-    </button>
-
-    <div class="controls" data-carousel-controls hidden>
-      <div class="dots" data-carousel-dots role="group" aria-label="Posición en la secuencia de fotos"></div>
-      <button class="pause" type="button" data-carousel-toggle aria-label="Pausar secuencia de fotos" aria-pressed="false">
-        <svg class="pause__icon pause__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
-        <svg class="pause__icon pause__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z"/></svg>
-      </button>
-    </div>
+    <p class="promo" data-reveal style="--d:.1s">
+      <span class="promo__item">3 cuotas sin interés</span>
+      <span class="promo__dot" aria-hidden="true"></span>
+      <span class="promo__item">10% off transferencia</span>
+    </p>
 
     <nav class="nav" aria-label="Accesos principales">
       <div class="card-float card-float--1" data-reveal style="--d:.15s">
@@ -110,7 +105,7 @@
       </div>
     </nav>
 
-    <a class="hint" href="#universo" data-scroll-hint>
+    <a class="hint" href="#coleccion" data-scroll-hint>
       <span>Deslizá para explorar</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 9.5 12 16l6.5-6.5"/></svg>
     </a>
@@ -118,6 +113,20 @@
 
   <!-- UNIVERSO: scroll progresivo -->
   <main>
+    <!-- COLECCIÓN: continuidad visual debajo de los accesos -->
+    <section class="collection" id="coleccion" aria-labelledby="coleccion-titulo">
+      <div class="collection__text">
+        <h2 class="collection__title" id="coleccion-titulo" data-reveal>
+          Nueva colección de gorras
+          <img class="collection__logo" src="assets/logos/logo-martha.webp" width="720" height="223" alt="Martha" decoding="async">
+        </h2>
+      </div>
+      <div class="collection__media" data-reveal style="--d:.1s">
+        <img src="assets/images/coleccion-gorras.webp" width="1080" height="1182" loading="lazy" decoding="async"
+             alt="Colección de gorras Martha: negras, beige y marrón sobre bloques verde bosque">
+      </div>
+    </section>
+
     <section class="universe" id="universo" aria-labelledby="universo-titulo">
       <div class="universe__light" aria-hidden="true" data-parallax="0.12"></div>
       <div class="universe__inner">

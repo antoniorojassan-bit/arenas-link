@@ -1,6 +1,6 @@
 /* ==========================================================================
    ARENAS · Secuencia fotográfica continua
-   Fundido cruzado, zoom sutil, navegación manual, swipe y teclado.
+   Fundido cruzado y zoom sutil, avance automático sin controles.
    Las fotos secundarias se cargan de a una, antes de necesitarse.
    ========================================================================== */
 (function () {
@@ -15,11 +15,6 @@
     this.interval = opts.interval || 3000;
     this.reduced = !!opts.reducedMotion;
     this.fallback = opts.fallback;
-    this.prevBtn = opts.prev;
-    this.nextBtn = opts.next;
-    this.controls = opts.controls;
-    this.dotsEl = opts.dots;
-    this.toggleBtn = opts.toggle;
 
     this.slides = (opts.slides || []).map(this._createSlide, this);
     this.current = -1;
@@ -90,41 +85,7 @@
     });
   };
 
-  ArenasCarousel.prototype._buildControls = function () {
-    var self = this;
-    if (this.prevBtn) this.prevBtn.hidden = false;
-    if (this.nextBtn) this.nextBtn.hidden = false;
-    if (this.controls) this.controls.hidden = false;
-    this.dots = this.slides.map(function (s, i) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "dot";
-      b.setAttribute("aria-label", "Ir a la foto " + (i + 1));
-      b.addEventListener("click", function () { self.goTo(i); });
-      self.dotsEl.appendChild(b);
-      return b;
-    });
-    this._updateDots();
-    this._updateToggle();
-  };
-
-  ArenasCarousel.prototype._updateDots = function () {
-    var self = this;
-    if (!this.dots) return;
-    this.dots.forEach(function (d, i) {
-      var failed = self.slides[i].state === "failed";
-      d.hidden = failed;
-      if (i === self.current) d.setAttribute("aria-current", "true");
-      else d.removeAttribute("aria-current");
-    });
-  };
-
-  ArenasCarousel.prototype._updateToggle = function () {
-    if (!this.toggleBtn) return;
-    this.toggleBtn.setAttribute("aria-pressed", String(this.userPaused));
-    this.toggleBtn.setAttribute("aria-label", this.userPaused ? "Reanudar secuencia de fotos" : "Pausar secuencia de fotos");
-    this.toggleBtn.classList.toggle("is-paused", this.userPaused);
-  };
+  ArenasCarousel.prototype._buildControls = function () {};
 
   /* Muestra el slide pedido o el próximo disponible en la dirección dada. */
   ArenasCarousel.prototype._show = async function (index, dir) {
@@ -137,7 +98,6 @@
       i = (i + dir + n) % n;
       tries++;
     }
-    this._updateDots();
     if (tries >= n) return false;
     if (i === this.current) return true;
 
@@ -158,7 +118,7 @@
       prev.leaveTimer = setTimeout(function () { prev.el.classList.remove("is-leaving"); }, 1600);
     }
     this.current = i;
-    this._updateDots();
+    this.hero.dispatchEvent(new CustomEvent("arenas:slide", { bubbles: true, detail: { index: i, message: next.cfg.message } }));
 
     // Precarga la siguiente foto disponible
     for (var k = 1; k < n; k++) {
@@ -205,51 +165,11 @@
 
   ArenasCarousel.prototype._bind = function () {
     var self = this;
-    if (this.prevBtn) this.prevBtn.addEventListener("click", function () { self.prev(); });
-    if (this.nextBtn) this.nextBtn.addEventListener("click", function () { self.next(false); });
-    if (this.toggleBtn) this.toggleBtn.addEventListener("click", function () {
-      self.userPaused = !self.userPaused;
-      self._updateToggle();
-      self._schedule();
-    });
-
-    // Pausa si la pestaña no está visible
+    // Sin controles: solo se pausa si la pestaña no está visible
     document.addEventListener("visibilitychange", function () {
       self.hidden = document.hidden;
       self._schedule();
     });
-
-    // Pausa mientras el foco está en los controles
-    this.hero.addEventListener("focusin", function (e) {
-      if (e.target.closest("[data-carousel-controls],[data-carousel-prev],[data-carousel-next]")) {
-        self.focusPaused = true; clearTimeout(self.timer);
-      }
-    });
-    this.hero.addEventListener("focusout", function () {
-      self.focusPaused = false; self._schedule();
-    });
-
-    // Teclado
-    this.hero.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight") { self.next(false); }
-      else if (e.key === "ArrowLeft") { self.prev(); }
-    });
-
-    // Swipe táctil
-    var x0 = 0, y0 = 0, tracking = false;
-    this.hero.addEventListener("touchstart", function (e) {
-      if (e.target.closest("a,button")) { tracking = false; return; }
-      tracking = true; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
-    }, { passive: true });
-    this.hero.addEventListener("touchend", function (e) {
-      if (!tracking) return;
-      tracking = false;
-      var dx = e.changedTouches[0].clientX - x0;
-      var dy = e.changedTouches[0].clientY - y0;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        if (dx < 0) self.next(false); else self.prev();
-      }
-    }, { passive: true });
   };
 
   window.ArenasCarousel = ArenasCarousel;
