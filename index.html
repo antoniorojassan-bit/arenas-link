@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <title>ARENAS | Outdoor Essentials</title>
+  <meta name="description" content="Accesorios para tu vida al aire libre. Visitá la tienda online, descubrí el catálogo de temporada y hablá directo con ARENAS.">
+  <meta name="theme-color" content="#123B2E">
+
+  <!-- Open Graph. Al publicar, reemplazar las rutas de imagen por la URL absoluta de Netlify -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="ARENAS Outdoor Essentials">
+  <meta property="og:title" content="ARENAS | Outdoor Essentials">
+  <meta property="og:description" content="Accesorios para tu vida al aire libre. Tienda online, catálogo de temporada y contacto directo.">
+  <meta property="og:image" content="/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+  <!-- Precarga de la imagen protagonista (slide 1) y de las fuentes críticas -->
+  <link rel="preload" as="image" href="assets/images/slide-01-m.webp">
+  <link rel="preload" as="image" href="assets/logos/logo-arenas.webp">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/montserrat-latin-wght-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#universo">Saltar al contenido</a>
+
+  <!-- SECCIONES A y B: IDENTIDAD + HERO FOTOGRÁFICO + C: NAVEGACIÓN -->
+  <div class="page">
+  <header class="hero" id="inicio" aria-roledescription="carrusel" aria-label="ARENAS Outdoor Essentials">
+    <div class="hero__media" data-hero-media>
+      <div class="hero__slides" data-carousel-viewport></div>
+    </div>
+    <div class="hero__shade" aria-hidden="true"></div>
+
+    <div class="brand">
+      <h1 class="brand__h1">
+        <img class="brand__logo" src="assets/logos/logo-arenas.webp" width="760" height="500" alt="ARENAS Outdoor Essentials" fetchpriority="high">
+      </h1>
+      <p class="greeting"><span class="greeting__text">Felices Fiestas</span></p>
+    </div>
+
+    <div class="hero__copy" data-hero-copy>
+      <p class="sr-only">Accesorios para tu vida al aire libre</p>
+      <div class="phrases" aria-hidden="true">
+        <p class="phrase is-active" data-phrase>
+          <span class="phrase__serif">Accesorios<br>para tu vida</span>
+          <span class="phrase__script">al Aire Libre</span>
+        </p>
+        <p class="phrase" data-phrase>
+          <span class="phrase__serif">Preparados<br>para</span>
+          <span class="phrase__script">explorar</span>
+        </p>
+        <p class="phrase" data-phrase>
+          <span class="phrase__serif">Esenciales<br>para</span>
+          <span class="phrase__script">cada viaje</span>
+        </p>
+        <p class="phrase" data-phrase>
+          <span class="phrase__serif">Descubrí</span>
+          <span class="phrase__script">nuevas experiencias</span>
+        </p>
+      </div>
+    </div>
+
+    <button class="arrow arrow--prev" type="button" data-carousel-prev aria-label="Foto anterior" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+    </button>
+    <button class="arrow arrow--next" type="button" data-carousel-next aria-label="Foto siguiente" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+    </button>
+
+    <div class="controls" data-carousel-controls hidden>
+      <div class="dots" data-carousel-dots role="group" aria-label="Posición en la secuencia de fotos"></div>
+      <button class="pause" type="button" data-carousel-toggle aria-label="Pausar secuencia de fotos" aria-pressed="false">
+        <svg class="pause__icon pause__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+        <svg class="pause__icon pause__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z"/></svg>
+      </button>
+    </div>
+
+    <nav class="nav" aria-label="Accesos principales">
+      <div class="card-float card-float--1" data-reveal style="--d:.15s">
+        <a class="card card--contact" data-link="whatsapp" href="#">
+          <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L2.8 21.2l4.6-1.2A9.2 9.2 0 1 0 12 2.8z"/><path transform="translate(6.6 6.6) scale(.45)" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span class="card__title">Contacto</span>
+          <span class="card__desc">Hablá directo con nosotros</span>
+        </a>
+      </div>
+      <div class="card-float card-float--2" data-reveal style="--d:.3s">
+        <a class="card card--web" data-link="store" href="#">
+          <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.8 8.2h12.4l.9 12.3H4.9z"/><path d="M9 8.2V6.8a3 3 0 0 1 6 0v1.4"/></svg>
+          <span class="card__title">Web</span>
+          <span class="card__desc">Visitá nuestra tienda online</span>
+        </a>
+      </div>
+      <div class="card-float card-float--3" data-reveal style="--d:.45s">
+        <a class="card card--catalog" data-link="catalog" href="#">
+          <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2C9.9 4.7 7 4.1 3 4.1v13.8c4 0 6.9.6 9 2.1 2.1-1.5 5-2.1 9-2.1V4.1c-4 0-6.9.6-9 2.1z"/><path d="M12 6.2V20"/></svg>
+          <span class="card__title">Catálogo de temporada</span>
+          <span class="card__desc">Descubrí la nueva colección</span>
+        </a>
+      </div>
+    </nav>
+
+    <a class="hint" href="#universo" data-scroll-hint>
+      <span>Deslizá para explorar</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 9.5 12 16l6.5-6.5"/></svg>
+    </a>
+  </header>
+
+  <!-- UNIVERSO: scroll progresivo -->
+  <main>
+    <section class="universe" id="universo" aria-labelledby="universo-titulo">
+      <div class="universe__light" aria-hidden="true" data-parallax="0.12"></div>
+      <div class="universe__inner">
+        <div class="universe__lead">
+          <p class="eyebrow" data-reveal>Universo ARENAS</p>
+          <h2 class="universe__title" id="universo-titulo" data-reveal style="--d:.1s">
+            Una manera de disfrutar, explorar y <span class="script">vivir experiencias</span>
+          </h2>
+          <p class="universe__text" data-reveal style="--d:.2s">
+            Accesorios, indumentaria y productos funcionales para viajes, actividades al aire libre y vida cotidiana.
+          </p>
+        </div>
+
+        <ul class="universe__list">
+          <li data-reveal style="--d:.1s"><span class="universe__mark" aria-hidden="true"></span><span class="universe__name">Gorras</span></li>
+          <li data-reveal style="--d:.2s"><span class="universe__mark" aria-hidden="true"></span><span class="universe__name">Indumentaria</span></li>
+          <li data-reveal style="--d:.3s"><span class="universe__mark" aria-hidden="true"></span><span class="universe__name">Viajes</span></li>
+          <li data-reveal style="--d:.4s"><span class="universe__mark" aria-hidden="true"></span><span class="universe__name">Gift Card</span></li>
+        </ul>
+
+        <a class="cta" data-link="store" href="#" data-reveal style="--d:.2s">Ir a la tienda</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE -->
+  <footer class="footer">
+    <img class="footer__logo" src="assets/logos/logo-arenas.webp" width="760" height="500" alt="ARENAS Outdoor Essentials" loading="lazy">
+    <ul class="footer__links">
+      <li><a data-link="instagram" href="#" hidden>Instagram</a></li>
+      <li><a data-link="whatsapp" href="#">Contacto</a></li>
+      <li><a class="footer__web" data-link="store" href="#">tiendaarenas.com.ar</a></li>
+    </ul>
+  </footer>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/carousel.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
